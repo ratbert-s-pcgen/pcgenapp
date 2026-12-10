@@ -30,6 +30,8 @@ output, and the measures may only move toward Java:
   skill total matches Java's.
 - On characters built by Java PCGen itself, all but a handful of skill totals match.
 
+What works and what doesn't, with the checks behind it: [STATUS-PCGenApp.md](STATUS-PCGenApp.md).
+
 Until compatibility is complete, the app saves its own copy of a character (`.pcgft`)
 beside the original `.pcg`, so a PCGen character file is never changed.
 
