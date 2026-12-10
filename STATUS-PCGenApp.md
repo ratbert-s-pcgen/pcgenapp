@@ -10,6 +10,10 @@ of commit `7f0d2405` (build 180, version 0.1.180-alpha), compared with Java PCGe
 measured, this page is updated. Anything no check covers is listed under
 [Not checked](#not-checked), not under "works".
 
+**In one number:** compatibility with Java PCGen is about 86%; see
+[flutter-code/docs/COMPLETENESS.md](flutter-code/docs/COMPLETENESS.md) for the breakdown and
+for the features-complete count.
+
 **Keep your characters safe.** Try the app on copies of your characters. The app never
 writes over a PCGen `.pcg` file: it saves its own copy (`.pcgft`) beside it. Even so, use
 copies.
