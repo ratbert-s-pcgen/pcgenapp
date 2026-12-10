@@ -152,7 +152,8 @@ here.
   Java file it was translated from, and names that file.
 - **The port.** Copyright (C) 2026 William John de'Lara.
 - **AI assistance.** PCGenApp is developed with AI assistance (Anthropic's Claude), under
-  the project owner's direction and review.
+  the project owner's direction and review. The logo was drawn with ChatGPT from a design
+  chosen by ratbert.
 - **Game data.** PCGen's data is published by the PCGen project under the Open Game
   License 1.0a, or under the licence each publisher granted to PCGen, as each data set
   states.

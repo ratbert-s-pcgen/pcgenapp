@@ -84,7 +84,7 @@ void main() {
     const windows = [
       'flutter_pcgen.exe', 'flutter_windows.dll', 'data/icudtl.dat', 'data/app.so',
       'data/flutter_assets/AssetManifest.bin', 'data/flutter_assets/assets/lang/en.json',
-      'data/flutter_assets/assets/images/pcgen_logo.png',
+      'data/flutter_assets/assets/images/pcgenapp_logo.png',
     ];
     const apk = ['classes.dex', 'lib/arm64-v8a/libapp.so', 'assets/flutter_assets/assets/lang/en.json', 'AndroidManifest.xml'];
     const mac = ['Contents/MacOS/flutter_pcgen', 'Contents/Frameworks/App.framework/Resources/flutter_assets/assets/lang/en.json'];

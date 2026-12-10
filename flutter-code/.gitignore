@@ -61,6 +61,10 @@ system/gameModes/bahamut35e/
 .claude/worktrees/
 /analyze.txt
 *.png
+# FP-217: the logo and its master are committed (tool/logo/make_icons.py)
+!/assets/images/pcgenapp_logo.png
+!/tool/logo/master/*.png
 
 # FP-173: the licence tool's Python cache
 tool/licence/__pycache__/
+tool/logo/__pycache__/

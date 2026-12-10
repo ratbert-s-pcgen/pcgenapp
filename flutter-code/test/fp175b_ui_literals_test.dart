@@ -369,7 +369,8 @@ void b() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('menu_mnuHelp')));
       await tester.pumpAndSettle();
-      for (final t in ['Documentation', 'Display OGL License', 'Tip Of The Day', 'About PCGen']) {
+      // FP-217: Java's "About PCGen" is "About PCGenApp", as the dialog's title.
+      for (final t in ['Documentation', 'Display OGL License', 'Tip Of The Day', 'About PCGenApp']) {
         expect(find.text(t), findsOneWidget, reason: t);
       }
     });

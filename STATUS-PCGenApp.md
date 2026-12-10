@@ -68,8 +68,6 @@ become GitHub issues.
 - **The Open Character dialog forgets a folder you typed** the next time it opens (FP-216 c).
 - **One example character logs "granted abilities did not settle"** when opened; the cause is
   not yet known (FP-216 d).
-- **The app still shows PCGen's logo.** It is being replaced by PCGenApp's own logo before
-  the first test release (FP-217).
 - **Test builds are not signed.** Windows SmartScreen warns before the first start; choose
   "More info", then "Run anyway", only for a zip you downloaded from this repository.
 - **Some automatic feats are missing** on one test character: Java lists them, the app does not (FP-189).

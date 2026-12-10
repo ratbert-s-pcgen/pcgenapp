@@ -854,7 +854,7 @@ class PCGenFrameState extends State<PCGenFrame> {
           children: [
             Row(
               children: [
-                Image.asset('assets/images/pcgen_logo.png', height: 64, width: 64),
+                Image.asset('assets/images/pcgenapp_logo.png', height: 64, width: 64),
                 const SizedBox(width: 12),
                 Text(tr('fp_aboutHeading', [applicationName]),
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
@@ -884,6 +884,9 @@ class PCGenFrameState extends State<PCGenFrame> {
             const SizedBox(height: 8),
             Text(tr('fp_aboutOriginal'),
                 style: const TextStyle(color: Colors.blue)),
+            // FP-217: the logo is the port's own, not PCGen's.
+            const SizedBox(height: 8),
+            Text(tr('fp_aboutLogo'), style: const TextStyle(fontSize: 12)),
           ],
         ),
         actions: [
@@ -945,7 +948,7 @@ class PCGenFrameState extends State<PCGenFrame> {
             appBar: AppBar(
               title: Row(
                 children: [
-                  Image.asset('assets/images/pcgen_logo.png', height: 28, width: 28),
+                  Image.asset('assets/images/pcgenapp_logo.png', height: 28, width: 28),
                   const SizedBox(width: 8),
                   // FP-207 R1: name and version. FP-211 R3: Java's longer title
                   // (file - sources - app) is cut with an ellipsis, never

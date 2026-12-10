@@ -19,6 +19,7 @@
 
 import 'package:flutter_pcgen/src/gui2/tools/common_menu_text.dart';
 import 'package:flutter_pcgen/src/gui2/ui_context.dart';
+import 'package:flutter_pcgen/src/gui2/ui_text.dart';
 
 typedef ActionCallback = void Function();
 
@@ -30,11 +31,15 @@ class PCGenAction {
   /// The LanguageBundle name of the action's texts (Java's `prop`).
   final String prop;
 
+  /// The port's own name, for an action whose Java text names Java PCGen
+  /// where the port means itself (FP-217: Help > About PCGenApp).
+  final String Function()? name;
+
   /// The action's name (Java Action.NAME, CommonMenuText.getName).
-  String get label => CommonMenuText.getName(prop);
+  String get label => name?.call() ?? CommonMenuText.getName(prop);
 
   /// The action's tooltip (Java Action.SHORT_DESCRIPTION), or null.
-  String? get tooltip => CommonMenuText.getShortDesc(prop);
+  String? get tooltip => name?.call() ?? CommonMenuText.getShortDesc(prop);
 
   String? accelerator;
   String? iconKey;
@@ -44,6 +49,7 @@ class PCGenAction {
   PCGenAction({
     required this.command,
     required this.prop,
+    this.name,
     this.accelerator,
     this.iconKey,
     ActionCallback? handler,
@@ -199,17 +205,20 @@ class PCGenActionMap {
         handler: () => frame.showOGLDialog());
     _put(helpTipOfTheDayCommand, 'mnuHelpTipOfTheDay', iconKey: 'TipOfTheDay16',
         handler: () => frame.showTipsOfTheDay());
+    // FP-217: Java's "About PCGen" names this app, as the dialog's title does.
     _put(helpAboutCommand, 'mnuHelpAbout', iconKey: 'About16',
+        name: () => tr('fp_aboutTitle', [applicationName]),
         handler: () => frame.showAboutDialog());
   }
 
   /// As Java's PCGenAction: [prop] names the action's texts in the
   /// LanguageBundle (CommonMenuText.name).
   void _put(String key, String prop,
-      {String? accelerator, String? iconKey, ActionCallback? handler}) {
+      {String? accelerator, String? iconKey, ActionCallback? handler, String Function()? name}) {
     _actions[key] = PCGenAction(
       command: key,
       prop: prop,
+      name: name,
       accelerator: accelerator,
       iconKey: iconKey,
       handler: handler,

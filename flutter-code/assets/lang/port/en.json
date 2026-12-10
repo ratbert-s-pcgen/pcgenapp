@@ -52,6 +52,7 @@
   "fp_aboutHeading": "{0} — Character Generator",
   "fp_aboutPort": "Flutter/Dart port of the Java PCGen application.\nBased on PCGen 6.09.08 (Java).",
   "fp_aboutOriginal": "Original PCGen: https://pcgen.org",
+  "fp_aboutLogo": "The logo is PCGenApp's own. PCGenApp is not official PCGen and is not endorsed by the PCGen project.",
   "fp_frameTitle": "{0} v{1}",
   "fp_fileTypeLabel": "{0} files",
   "fp_replaceFileTitle": "Replace file?",

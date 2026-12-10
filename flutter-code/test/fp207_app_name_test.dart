@@ -145,6 +145,7 @@ void main() {
   const javaPcgen = {
     'fp_aboutPort': 'the Java PCGen application this is a port of',
     'fp_aboutOriginal': "the original PCGen's web site",
+    'fp_aboutLogo': 'the PCGen project (FP-217: the logo is not official PCGen)',
     'fp_readOnlyInstall': 'the Java PCGen install (the app is {3})',
     'fp_packsInstallFileInfo': 'a Java PCGen data set file',
     'fp_ghTooLarge': "PCGen's file list on PCGen's GitHub",

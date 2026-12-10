@@ -1901,6 +1901,7 @@ test/fp212_token_engine_test.dart	own		no java original	ours		ok
 test/fp212_token_measure_test.dart	own		no java original	ours		ok
 test/fp214_css_table_test.dart	own		no java original	ours		ok
 test/fp215_data_root_test.dart	own		no java original	ours		ok
+test/fp217_logo_test.dart	own		no java original	ours		ok
 test/fp218_identity_guard_test.dart	own		no java original	ours		ok
 test/fp218_settings_carry_over_test.dart	own		no java original	ours		ok
 test/fp219_data_fixes_test.dart	own		no java original	ours		ok
