@@ -134,8 +134,11 @@ The project follows PCGen's own source style:
 - **PCGen's data** (`data`, `system`, `outputsheets`, `preview`) is not part of this
   repository. Development and the tests read it from a PCGen checkout through
   `PCGEN_ROOT`.
-- **Characters** are never committed: not test characters, not real ones, not their Java
-  exports. Reports about private characters give counts only, never names.
+- **Characters** are never committed, with one exception: the project's own example
+  characters in `flutter-code/example-characters/`, made by the project with Java PCGen,
+  with invented names and every personal field blank. No character belonging to a person
+  is ever committed, nor its Java export. Reports about private characters give counts
+  only, never names.
 - Tests make their own small data in temporary folders, or read PCGen's own test files
   through `PCGEN_ROOT`.
 

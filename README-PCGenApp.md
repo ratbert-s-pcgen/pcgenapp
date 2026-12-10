@@ -132,6 +132,7 @@ compare them are not part of this repository; the method is described in
 | `flutter-code/assets` | images, fonts, translations, licences |
 | `flutter-code/docs` | design notes and build details |
 | `flutter-code/android`, `ios`, `linux`, `macos`, `web`, `windows` | the Flutter platform projects |
+| `flutter-code/example-characters` | example characters made by the project, for trying the app |
 | `CONTRIBUTING-PCGenApp.md` | how work is done, and how to contribute |
 
 **Why this layout.** Every file in this repository has a path that PCGen's own repository
