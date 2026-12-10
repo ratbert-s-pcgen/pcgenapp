@@ -10,7 +10,8 @@ of commit `7f0d2405` (build 180, version 0.1.180-alpha), compared with Java PCGe
 measured, this page is updated. Anything no check covers is listed under
 [Not checked](#not-checked), not under "works".
 
-**In one number:** compatibility with Java PCGen is about 86%; see
+**In two numbers:** compatibility with Java PCGen is about 86%, and about 47% of its features
+are in the app; see
 [flutter-code/docs/COMPLETENESS.md](flutter-code/docs/COMPLETENESS.md) for the breakdown and
 for the features-complete count.
 
