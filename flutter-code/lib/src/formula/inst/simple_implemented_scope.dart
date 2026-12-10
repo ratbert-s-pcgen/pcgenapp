@@ -1,0 +1,42 @@
+// Copyright 2014-20 (C) Tom Parker <thpr@users.sourceforge.net>
+// Copyright (C) 2026 William John de'Lara
+//
+// This library is free software; you can redistribute it and/or modify it under
+// the terms of the GNU Lesser General Public License as published by the Free
+// Software Foundation; either version 2.1 of the License, or (at your option)
+// any later version.
+//
+// This library is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+// FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+// details.
+//
+// You should have received a copy of the GNU Lesser General Public License
+// along with this library; if not, write to the Free Software Foundation, Inc.,
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// Translation of pcgen.base.formula.inst.SimpleImplementedScope
+
+import 'package:flutter_pcgen/src/formula/base/implemented_scope.dart';
+
+class SimpleImplementedScope implements ImplementedScope {
+  final String _name;
+  final bool _global;
+  final List<ImplementedScope> _drawsFrom;
+
+  SimpleImplementedScope(this._name, {bool global = false, List<ImplementedScope>? drawsFrom})
+      : _global = global,
+        _drawsFrom = drawsFrom ?? [];
+
+  @override
+  bool isGlobal() => _global;
+
+  @override
+  String getName() => _name;
+
+  @override
+  List<ImplementedScope> drawsFrom() => List.unmodifiable(_drawsFrom);
+
+  @override
+  String toString() => 'SimpleImplementedScope($_name)';
+}

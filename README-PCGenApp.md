@@ -6,9 +6,6 @@ character generator for tabletop role-playing games, from Java to Dart and
 D&D 3.0, 3.5 and 5e, Pathfinder, Starfinder, Modern and more), opens PCGen character files,
 and prints them through PCGen's own output sheets.
 
-> **Moving in.** The code is being moved into this repository (into `flutter-code/`). Until
-> that is done, this repository holds only its documents.
-
 **PCGenApp is not official PCGen.** It is an independent port, not made or endorsed by the
 PCGen project. Report problems with PCGenApp here, not to PCGen.
 

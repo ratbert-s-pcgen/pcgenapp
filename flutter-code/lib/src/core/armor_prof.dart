@@ -1,0 +1,48 @@
+// Copyright 2001 (C) Bryan McRoberts <merton_monk@yahoo.com>
+// Copyright (C) 2026 William John de'Lara
+//
+// This library is free software; you can redistribute it and/or modify it under
+// the terms of the GNU Lesser General Public License as published by the Free
+// Software Foundation; either version 2.1 of the License, or (at your option)
+// any later version.
+//
+// This library is distributed in the hope that it will be useful, but WITHOUT
+// ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+// FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+// details.
+//
+// You should have received a copy of the GNU Lesser General Public License
+// along with this library; if not, write to the Free Software Foundation, Inc.,
+// 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
+//
+// Translation of pcgen.core.ArmorProf
+
+import 'package:flutter_pcgen/src/core/pcobject.dart';
+
+/// Represents armor (and shield) proficiency.
+///
+/// Translated from pcgen.core.ArmorProf. Equality and comparison are based
+/// on the key name, case-insensitively.
+final class ArmorProf extends PObject implements Comparable<Object> {
+  /// Compares keyName only, case-insensitively.
+  @override
+  int compareTo(Object o1) {
+    if (o1 is ArmorProf) {
+      return getKeyName().toLowerCase().compareTo(o1.getKeyName().toLowerCase());
+    }
+    return getKeyName().toLowerCase().compareTo(o1.toString().toLowerCase());
+  }
+
+  /// Equality based on keyName only, case-insensitively.
+  @override
+  bool operator ==(Object obj) {
+    return obj is ArmorProf &&
+        getKeyName().toLowerCase() == obj.getKeyName().toLowerCase();
+  }
+
+  @override
+  int get hashCode => getKeyName().toLowerCase().hashCode;
+
+  @override
+  String toString() => getDisplayName();
+}
