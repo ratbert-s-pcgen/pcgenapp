@@ -11,14 +11,14 @@ Paths in angle brackets, such as `<your-test-home>`, are placeholders for your o
 
 | Tool | Version | Used for |
 |---|---|---|
-| Flutter | 3.47 or newer (the team uses 3.47.9) | everything |
+| Flutter | 3.47 or newer (the project uses 3.47.9) | everything |
 | Dart | 3.13 or newer (comes with Flutter; 3.13.7 with Flutter 3.47.9) | everything |
 | Visual Studio with "Desktop development with C++" | a version Flutter accepts (`flutter doctor`) | the Windows build |
 | A checkout of [PCGen](https://github.com/PCGen/pcgen) at commit `798dca368e` (6.09.08) | exactly this commit | the comparison tools; reading the Java source |
 | A JDK that builds and runs that PCGen checkout | as PCGen's own build asks | making Java exports of your own characters |
 
 The minimum versions are in `pubspec.yaml`. Windows desktop is the main platform. Linux and
-macOS build too, but the commands below are the ones the team runs on Windows.
+macOS build too, but the commands below are the ones the project runs on Windows.
 
 ## Build and run on Windows
 
@@ -64,7 +64,7 @@ folder or next to the executable, or in the folders the Location settings name. 
 release build on a PCGen checkout, choose it as a Java install in Preferences > Location (or
 on the first-run screen); the app then reads it and never writes to it.
 
-The team's dd comparison (not in this repository) copies the checkout's `data` and `system`
+The project's dd comparison (not in this repository) copies the checkout's `data` and `system`
 into a data folder of its own: `python dd_compare.py <worktree> --root <PCGen checkout>`, or
 `PCGEN_ROOT` when `--root` is not given.
 
@@ -186,7 +186,7 @@ reference.
 |---|---|---|---|
 | Export lines | Is the port's export of a character the same text as Java's? | PCGen's own test characters and expected sheets | yes: `test/compat` |
 | PCG round trip | Does the port write back the file it read, line for line? | PCGen's own test characters | yes: `test/compat` |
-| Character comparison ("dd-compare") | For each of your characters, are the key numbers the same as Java's? | your own characters and your own Java exports | the method below; the team's script is not in the repository |
+| Character comparison ("dd-compare") | For each of your characters, are the key numbers the same as Java's? | your own characters and your own Java exports | the method below; the project's script is not in the repository |
 | Reload pass | Does a character survive save and read back with nothing lost? | your own characters | the method below |
 
 ### Export lines and PCG round trip (the `compat` tests)
@@ -226,9 +226,9 @@ Two traps:
 
 ### Character comparison with your own characters
 
-PCGen's test characters are few. The team also compares larger sets of real characters:
+PCGen's test characters are few. The project also compares larger sets of real characters:
 for each file, the port's numbers against Java's numbers, and a count of the files where
-they are all the same. The script the team uses is wired to private characters and is not
+they are all the same. The script the project uses is wired to private characters and is not
 part of this repository. The method is simple to repeat:
 
 1. **Make the Java reference once.** With PCGen 6.09.08 (commit `798dca368e`), under a
