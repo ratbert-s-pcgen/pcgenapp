@@ -2,7 +2,7 @@
 
 The project's own changes to PCGen's game data. This repository does not carry PCGen's data
 (it comes from `PCGEN_ROOT`), so the few files the project changed or added are kept here,
-at the same paths as in PCGen's repository, under `data/`. The base is PCGen 6.09.08,
+at the same paths as in PCGen's repository, under `data/` (and one preview sheet under `preview/`). The base is PCGen 6.09.08,
 commit `798dca368e`.
 
 How they are used:
@@ -25,6 +25,7 @@ file is found through the `.pcc` that names it.
 | `data/5e/wizards_of_the_coast/srd5/_system_reference_document_5.0.pcc` | one line: `ABILITY:srd5_backgrounds.lst` | commit `7c29c9cb` (build 136) | loads the backgrounds |
 | `data/5e/wizards_of_the_coast/srd5/srd5_kits.lst` | 12 starting-equipment kits, one per new background (Acolyte's was there) | commit `7c29c9cb` (build 136) | each background grants its kit |
 | `data/homebrew/my_pathfinder_campaign/mpc__align.lst` | the 11 alignment lines are no longer commented out; "Neutral" is "True Neutral" | commit `4882646a` | in PCGen's file every line is a comment, so the campaign had no alignments |
+| `preview/35e_info.html.ftl` | new: the 3.5e information preview sheet, byte for byte the same as PCGen's `preview/summary/35e_info.html.ftl`; only the path differs (the top of `preview/`, not `preview/summary/`) | the port's earlier copy of PCGen's preview sheets; the data packs have carried it since PCGen's data left this repository | kept so the packs and the list the app carries stay as they are; in development the sheet is read from `PCGEN_ROOT`'s `preview/summary/` (only `data/` files here replace a checkout's) |
 
 The SRD 5.1 text is used under the Open Game License 1.0a, as PCGen's own 5e data is (see
 `OGL.txt` in that folder of PCGen's data).

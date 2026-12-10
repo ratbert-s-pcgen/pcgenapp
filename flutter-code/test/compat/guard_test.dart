@@ -189,12 +189,16 @@ void main() {
       '//localhost/C\$/Users/madeup/Desktop/a.pcg',
       '//server/c\$/Users/madeup/src/flutter_pcgen/a.md',
       '//server/ADMIN\$', // the share itself, any name ending in $
+      '/??/C:/Users/madeup/Desktop/a.pcg', // FP-225: the NT object namespace
+      '/??/C:/Users/madeup/src/flutter_pcgen/a.md',
+      '/??/UNC/server/share/a.pcg',
     ]) {
       expect(forbidden(s), isTrue, reason: s);
       expect(forbidden(win(s)), isTrue, reason: win(s));
     }
     expect(isForbiddenPath(win('//?/C:/src/a.pcg')), isTrue, reason: 'the real guard too');
     expect(isForbiddenPath(win('//./C:/src/a.pcg')), isTrue);
+    expect(isForbiddenPath(win('/??/C:/src/a.pcg')), isTrue, reason: 'FP-225: the real guard too');
 
     // Still allowed: a normal share, and full drive paths.
     expect(forbidden(r'\\server\share\a.pcg'), isFalse);

@@ -88,11 +88,19 @@ String gitBlob(List<int> bytes) => sha1.convert([...utf8.encode('blob ${bytes.le
 /// The git blob hashes of PCGen's files (FP-192f check, item 1: the content
 /// net): every file of data/, system/, outputsheets/ and preview/ at [pin] in
 /// the PCGen checkout [pcgen], and the port's own files there ([port], its
-/// repository). Git stores text with LF line ends.
+/// repository). Git stores text with LF line ends. Both must be git
+/// repositories: in a zip download of the port (no .git) this throws a
+/// [ContentNetError] that says so (FP-225).
 Set<String> pcgenBlobs(String pcgen, String pin, String port) {
   Iterable<String> blobs(String repo, List<String> args) {
     final r = Process.runSync('git', ['-C', repo, ...args]);
-    if (r.exitCode != 0) throw StateError('git ${args.join(' ')} in $repo: ${r.stderr}');
+    if (r.exitCode != 0) {
+      final what = repo == port
+          ? 'the content net reads the port\'s own data files from git, so it needs a git clone of this '
+              'repository (a zip download has no .git)'
+          : 'the content net reads PCGen\'s files at the pin from git, so --pcgen must be a git checkout of PCGen';
+      throw ContentNetError('$what.\ngit ${args.join(' ')} in $repo said: ${'${r.stderr}'.trim()}');
+    }
     return [
       for (final l in (r.stdout as String).split('\n'))
         if (l.trim().isNotEmpty) l.split(RegExp(r'\s+'))[args.first == 'ls-files' ? 1 : 2] // ls-files -s: mode sha stage; ls-tree: mode type sha
@@ -101,9 +109,17 @@ Set<String> pcgenBlobs(String pcgen, String pin, String port) {
 
   const folders = ['data', 'system', 'outputsheets', 'preview'];
   return {
-    ...blobs(pcgen, ['ls-tree', '-r', pin, '--', ...folders]),
     ...blobs(port, ['ls-files', '-s', '--', ...folders]),
+    ...blobs(pcgen, ['ls-tree', '-r', pin, '--', ...folders]),
   }..remove(_emptyBlob);
+}
+
+/// Why the content net cannot be built ([pcgenBlobs]).
+class ContentNetError implements Exception {
+  ContentNetError(this.message);
+  final String message;
+  @override
+  String toString() => message;
 }
 
 const String _emptyBlob = 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391';

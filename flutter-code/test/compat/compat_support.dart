@@ -45,15 +45,23 @@ String pcgenJavaDir() => javaCheckoutDir();
 /// The reason every compat test file skips without a PCGen checkout.
 const String needsPcgenRoot = 'needs PCGEN_ROOT (a PCGen checkout), see README';
 
+/// FP-225: the reason the compat files skip when PCGEN_ROOT is set but is
+/// not a checkout; the one failure is in pcgen_root_compat_test.dart.
+const String wrongPcgenRoot = 'PCGEN_ROOT is set but is not a PCGen checkout: '
+    'see the failing test in test/compat/pcgen_root_compat_test.dart';
+
 /// FP-224 (FP-219 check N1): call first in main() of every compat test file,
 /// and return when it is true. Without a PCGen checkout (no PCGEN_ROOT and no
 /// pcgen-java beside the clone: no `code` folder, or no PCGen data), it
 /// registers one test that is skipped with [needsPcgenRoot], so the check
-/// skips instead of failing. markTestSkipped, not `skip:`, because
-/// `--run-skipped` (how the check is run) lifts `skip:`.
+/// skips instead of failing. When PCGEN_ROOT is set but wrong (FP-225), the
+/// files skip with [wrongPcgenRoot] and pcgen_root_compat_test.dart fails
+/// once, saying why. markTestSkipped, not `skip:`, because `--run-skipped`
+/// (how the check is run) lifts `skip:`.
 bool skipWithoutPcgenRoot() {
   if (noJavaCheckout == null && hasTestData) return false;
-  test('the compatibility check (PCGEN_ROOT)', () => markTestSkipped(needsPcgenRoot));
+  final why = badPcgenRoot() == null ? needsPcgenRoot : wrongPcgenRoot;
+  test('the compatibility check (PCGEN_ROOT)', () => markTestSkipped(why));
   return true;
 }
 
@@ -79,10 +87,12 @@ String _git(String dir, List<String> args) {
 
 Map<String, String>? _inputs;
 
-/// What a run read, so runs can be compared: the pcgen-java commit, the port
-/// commit, and git tree ids of the port's data/ and system/ (a hash of their
-/// content), each marked "+changes" if the working tree differs from it. No
-/// dates, timings or absolute paths. Worked out once, before the guard.
+/// What a run read, so runs can be compared: the PCGEN_ROOT commit, the port
+/// commit, and git tree ids (a hash of their content) of PCGEN_ROOT's data/
+/// and system/ and of the port's data-fixes/ (FP-225: since FP-219 the port
+/// has no data/ or system/ of its own), each marked "+changes" if the
+/// working tree differs from it. No dates, timings or absolute paths. Worked
+/// out once, before the guard.
 Map<String, String> compatInputs() {
   return _inputs ??= (() {
     final java = pcgenJavaDir(), port = Directory.current.path;
@@ -91,8 +101,9 @@ Map<String, String> compatInputs() {
     return {
       'pcgenJavaCommit': _git(java, ['rev-parse', 'HEAD']) + dirty(java, ['code/testsuite']),
       'portCommit': _git(port, ['rev-parse', 'HEAD']) + dirty(port, ['lib', 'test', 'pubspec.yaml']),
-      'portDataTree': _git(port, ['rev-parse', 'HEAD:data']) + dirty(port, ['data']),
-      'portSystemTree': _git(port, ['rev-parse', 'HEAD:system']) + dirty(port, ['system']),
+      'pcgenDataTree': _git(java, ['rev-parse', 'HEAD:data']) + dirty(java, ['data']),
+      'pcgenSystemTree': _git(java, ['rev-parse', 'HEAD:system']) + dirty(java, ['system']),
+      'portDataFixesTree': _git(port, ['rev-parse', 'HEAD:./data-fixes']) + dirty(port, ['data-fixes']),
     };
   })();
 }
@@ -137,9 +148,11 @@ final List<String> _refused = [
 /// test cannot place, so they are refused outright: a Windows
 /// drive-relative path (`C:foo`, `C:..\x`, a bare `C:`), which Windows opens
 /// against that drive's own current folder, not the working folder; the
-/// Win32 namespaces (two slashes, `?` or `.`, a slash); and an admin share
-/// (a share name ending in `$`). Either slash, any case.
-final RegExp _oddSpelling = RegExp(r'^(?:[a-z]:(?!/)|//[?.]/|//[^/]+/[^/]*\$(?:/|$))', caseSensitive: false);
+/// Win32 namespaces (two slashes, `?` or `.`, a slash); the NT object
+/// namespace (a slash, two `?`, a slash: FP-225); and an admin share (a
+/// share name ending in `$`). Either slash, any case.
+final RegExp _oddSpelling =
+    RegExp(r'^(?:[a-z]:(?!/)|//[?.]/|/\?\?/|//[^/]+/[^/]*\$(?:/|$))', caseSensitive: false);
 
 bool _isOddSpelling(String path) {
   var s = path;

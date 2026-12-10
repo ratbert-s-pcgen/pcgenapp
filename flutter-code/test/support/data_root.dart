@@ -73,3 +73,40 @@ String teamDir() => p.normalize(p.join(Directory.current.path, '..', '..', '..')
 String? get noJavaCheckout => Directory(p.join(javaCheckoutDir(), 'code')).existsSync()
     ? null
     : 'needs a PCGen checkout: set PCGEN_ROOT';
+
+/// FP-225: the message for PCGEN_ROOT (or a legacy name) set to a folder
+/// that is not a PCGen checkout, or null when it is unset or right. The
+/// test files that need the checkout then skip, and one test fails with
+/// this (test/pcgen_root_test.dart; in the compat run,
+/// test/compat/pcgen_root_compat_test.dart), so a wrong setting is seen
+/// once instead of as many skips.
+String? badPcgenRoot({Map<String, String>? environment}) {
+  final env = environment ?? Platform.environment;
+  final v = ConfigurationSettings.pcgenRootFrom(env);
+  if (v == null) return null;
+  // The name actually used: PCGEN_ROOT, or an older name it replaced.
+  final name = [ConfigurationSettings.pcgenRootVariable, ...ConfigurationSettings.legacyPcgenRootVariables]
+      .firstWhere((n) => env[n]?.trim() == v);
+  final setAs = name == ConfigurationSettings.pcgenRootVariable
+      ? name
+      : '$name (an older name for ${ConfigurationSettings.pcgenRootVariable})';
+  final checkout = Directory(p.join(v, 'code')).existsSync();
+  final data = ConfigurationSettings.isDataRoot(v);
+  if (checkout && data) return null;
+  return '$setAs is set to "$v", but that folder is not a PCGen checkout '
+      '(${[if (!checkout) 'no code/ folder', if (!data) 'no system/gameModes/ folder'].join(', ')}). '
+      'Point it at a clone of PCGen (see docs/BUILD.md), or unset it to skip the checks that need PCGen.';
+}
+
+/// FP-225: null when [javaCheckoutDir] is a git checkout of PCGen that has
+/// commit [pin] (a check that rebuilds from the pin can run), else the
+/// reason it skips.
+String? noPinnedCheckout(String pin) {
+  try {
+    final r = Process.runSync('git', ['-C', javaCheckoutDir(), 'cat-file', '-e', '$pin^{commit}']);
+    if (r.exitCode == 0) return null;
+  } on ProcessException {
+    // no git: the reason below
+  }
+  return 'needs PCGEN_ROOT: a PCGen git checkout that has commit ${pin.length > 10 ? pin.substring(0, 10) : pin}';
+}

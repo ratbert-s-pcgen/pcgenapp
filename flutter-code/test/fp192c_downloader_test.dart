@@ -37,8 +37,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import '../tool/pack/pack_builder.dart';
 import '../tool/pack_data.dart' as pack_tool;
 import 'data_packs_screen_test.dart' show pumpUntil;
+import 'support/data_root.dart';
+import 'support/git_clone.dart';
 
 Uint8List zipOf(Map<String, String> files) {
   final a = Archive();
@@ -523,13 +526,29 @@ void main() {
       }
     });
 
-    test('review N5: the carried list matches the port data at HEAD', () {
+    // Review N5, retargeted by FP-225: since FP-219 the port's data is
+    // data-fixes/ (no top-level data/, system/, outputsheets/ or preview/),
+    // and the list's portCommit names the commit it was built at, which a
+    // fresh clone may not have. So the list is checked by building it
+    // again: the pinned PCGen (PCGEN_ROOT) and data-fixes/ at HEAD must give
+    // the same zips, sets and removals as the list the app carries.
+    test('review N5: the carried list matches a build from data-fixes at HEAD and the pin', () async {
       final l = PackList.decode(File(DataDownloads.listAsset).readAsStringSync());
-      final r = Process.runSync('git', ['diff', '--quiet', l.portCommit, 'HEAD', '--', 'data', 'system', 'outputsheets', 'preview']);
-      expect(r.exitCode, 0,
-          reason: 'The port data changed since ${l.portCommit}: rerun tool/pack_data.dart and copy its packs.json to '
-              '${DataDownloads.listAsset} (docs/data-downloads.md)');
-    });
+      final why = noGitClone ?? noPinnedCheckout(l.pin);
+      if (why != null) return markTestSkipped(why);
+      final out = Directory.systemTemp.createTempSync('fp225_packs_');
+      addTearDown(() => out.deleteSync(recursive: true));
+      final built = (await PackBuilder(pcgen: javaCheckoutDir(), pin: l.pin, port: '.', portRef: 'HEAD', out: out.path)
+              .build())
+          .list;
+      String zips(PackList x) => [for (final z in x.zips) '${z.name} ${z.files} ${z.size} ${z.sha256}'].join('\n');
+      String sets(PackList x) => [for (final s in x.sets) '${s.id} ${s.needs} ${s.folders} ${s.licence}'].join('\n');
+      const redo = 'rerun tool/pack_data.dart and copy its packs.json to ${DataDownloads.listAsset} (docs/data-downloads.md)';
+      expect(built.pin, l.pin);
+      expect(zips(built), zips(l), reason: 'the data-fixes or the pin changed: $redo');
+      expect(sets(built), sets(l), reason: redo);
+      expect(built.removes, l.removes, reason: redo);
+    }, timeout: const Timeout(Duration(minutes: 5)));
 
     test('downloads are checked against it, not against a list from the server', () async {
       // The server also offers a packs.json naming the tampered bytes: unused.

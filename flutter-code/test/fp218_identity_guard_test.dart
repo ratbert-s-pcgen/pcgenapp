@@ -30,6 +30,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/git_clone.dart';
+
 /// The documented placeholders (agreed with FP-219's docs), the only local
 /// paths a tracked file may hold: a drive path under `C:\src\` (or
 /// `C:/src/`), `C:\Windows\` (the system's own fonts), or a made-up
@@ -100,11 +102,17 @@ String _git(List<String> args, String cwd) {
 }
 
 void main() {
-  final root = _git(['rev-parse', '--show-toplevel'], Directory.current.path).trim();
-  final prefix = _git(['rev-parse', '--show-prefix'], Directory.current.path).trim();
-  final files = _git(['ls-files', '-z'], root).split('\x00').where((f) => f.isNotEmpty).toList();
+  // FP-225: outside a git clone (a zip download) the checks of the tracked
+  // files skip; the pattern checks still run.
+  final noGit = noGitClone;
+  final root = noGit != null ? '' : _git(['rev-parse', '--show-toplevel'], Directory.current.path).trim();
+  final prefix = noGit != null ? '' : _git(['rev-parse', '--show-prefix'], Directory.current.path).trim();
+  final files = noGit != null
+      ? <String>[]
+      : _git(['ls-files', '-z'], root).split('\x00').where((f) => f.isNotEmpty).toList();
 
   test('the allowances are known ones that still exist (the list only shrinks)', () {
+    if (noGit != null) return markTestSkipped(noGit);
     for (final a in allowedWhileTheyExist) {
       expect(knownAllowances, contains(a), reason: 'no new exclusion');
       expect(files.any((f) => f.startsWith('$prefix$a')), isTrue, reason: '$a is gone: take it off the list');
@@ -194,6 +202,7 @@ void main() {
   }
 
   test('every tracked file and path is free of local paths', () {
+    if (noGit != null) return markTestSkipped(noGit);
     expect(scan(forbidden, skipBinary: true), isEmpty);
   });
 
@@ -202,14 +211,22 @@ void main() {
     if (identity == null) return markTestSkipped(identitySkip);
     expect(identity, isNotEmpty);
     expect(identity.keys.every((k) => k.isNotEmpty), isTrue);
+    // FP-225: a line with no tab has an empty pattern, which matches every
+    // file; each rule must be a real pattern.
+    for (final MapEntry(key: label, value: rx) in identity.entries) {
+      expect(rx.pattern.trim(), isNotEmpty, reason: 'rule "$label" has no pattern: label<TAB>regex');
+      expect(rx.hasMatch(''), isFalse, reason: 'rule "$label" matches an empty text');
+    }
   }, skip: identity == null ? identitySkip : false);
 
   test('every tracked file and path is free of the identity words (team-side list)', () {
     if (identity == null) return markTestSkipped(identitySkip);
+    if (noGit != null) return markTestSkipped(noGit);
     expect(scan(identity, skipBinary: false), isEmpty);
   }, skip: identity == null ? identitySkip : false);
 
   test('every own copyright line is the pen name in full (any year)', () {
+    if (noGit != null) return markTestSkipped(noGit);
     // A copyright line: Copyright then (C) or a year (prose about the lines is not one).
     final rx = RegExp('Copy' r'right\s*(\(C\)|\d)[^\n]*de.Lara'); // in pieces: not a match itself
     final good = RegExp('Copy' r"right \(C\) (\d{4}) William John de'Lara");

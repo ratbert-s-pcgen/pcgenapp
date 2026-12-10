@@ -36,6 +36,7 @@ import '../tool/check_release_files.dart' show listBuild;
 import '../tool/pack/stable_zip.dart';
 import '../tool/release/release_files.dart';
 import 'support/data_root.dart';
+import 'support/git_clone.dart';
 
 /// An asset bundle holding [files] (keys as in the app).
 class _Bundle extends CachingAssetBundle {
@@ -131,8 +132,20 @@ void main() {
       expect(pcgenDataIn(['data/flutter_assets/assets/licences/ogl_1.0a.txt', 'assets/flutter_assets/assets/licences/ogl_1.0a.txt']), isEmpty);
     });
 
+    test('FP-225: in a zip download the content net stops with a clear reason, not a git error', () {
+      final zip = Directory.systemTemp.createTempSync('fp225_zip');
+      addTearDown(() => zip.deleteSync(recursive: true));
+      if (findDotGit(zip.path) != null) return markTestSkipped('the temp folder is inside a git repository');
+      expect(
+          () => pcgenBlobs(zip.path, 'HEAD', zip.path),
+          throwsA(isA<ContentNetError>().having((e) => e.message, 'message',
+              allOf(contains('needs a git clone of this repository (a zip download has no .git)'), contains('git ls-files')))));
+    });
+
     test("FP-192f check item 1: the content net finds PCGen's files by their bytes, renamed and moved, LF or CRLF", () {
       if (noJavaCheckout != null) return markTestSkipped(noJavaCheckout!); // FP-219: needs PCGEN_ROOT
+      final noGit = noGitClone; // FP-225: the port's own files are read from git
+      if (noGit != null) return markTestSkipped(noGit);
       final pin = (jsonDecode(File('assets/data_packs/packs.json').readAsStringSync()) as Map<String, Object?>)['pin']! as String;
       final pcgen = javaCheckoutDir();
       final blobs = pcgenBlobs(pcgen, pin, Directory.current.path);
@@ -200,6 +213,8 @@ void main() {
     });
 
     test('the packs folder is gitignored apart from its README', () {
+      final noGit = noGitClone; // FP-225: a zip download has no ignore rules to ask
+      if (noGit != null) return markTestSkipped(noGit);
       bool ignored(String path) => Process.runSync('git', ['check-ignore', '-q', '--no-index', path]).exitCode == 0;
       expect(ignored('assets/bundled_packs/35e_rsrd.zip'), isTrue);
       expect(ignored('assets/bundled_packs/packs.json'), isTrue);

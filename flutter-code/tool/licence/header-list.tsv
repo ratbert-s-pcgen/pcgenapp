@@ -1783,6 +1783,7 @@ test/compat/guard_test.dart	own		no java original	ours		ok
 test/compat/lst_coverage_test.dart	own		no java original	ours		ok
 test/compat/open_hang_compat_test.dart	own		no java original	ours		ok
 test/compat/pcg_roundtrip_test.dart	own		no java original	ours		ok
+test/compat/pcgen_root_compat_test.dart	own		no java original	ours		ok
 test/compat/per_character_dataset_compat_test.dart	own		no java original	ours		ok
 test/compat/race_leftovers_compat_test.dart	own		no java original	ours		ok
 test/compat/race_stats_compat_test.dart	own		no java original	ours		ok
@@ -1906,6 +1907,7 @@ test/fp218_identity_guard_test.dart	own		no java original	ours		ok
 test/fp218_settings_carry_over_test.dart	own		no java original	ours		ok
 test/fp219_data_fixes_test.dart	own		no java original	ours		ok
 test/fp219_repo_layout_test.dart	own		no java original	ours		ok
+test/fp225_first_contact_test.dart	own		no java original	ours		ok
 test/fp39_class_level_objects_test.dart	own		no java original	ours		ok
 test/fp40_class_levels_character_test.dart	own		no java original	ours		ok
 test/fp65d2_grant_fixed_point_test.dart	own		no java original	ours		ok
@@ -1921,6 +1923,7 @@ test/fp90_size_test.dart	own		no java original	ours		ok
 test/fp96_buy_sell_test.dart	own		no java original	ours		ok
 test/fp96_item_cost_test.dart	own		no java original	ours		ok
 test/ftl_engine_test.dart	own		no java original	ours		ok
+test/git_clone_test.dart	own		no java original	ours		ok
 test/hit_die_cap_test.dart	own		no java original	ours		ok
 test/initiative_as_java_test.dart	own		no java original	ours		ok
 test/install_missing_sources_test.dart	own		no java original	ours		ok
@@ -1937,6 +1940,7 @@ test/pcg_ability_pool_test.dart	own		no java original	ours		ok
 test/pcg_race_line_test.dart	own		no java original	ours		ok
 test/pcg_save_leftovers_test.dart	own		no java original	ours		ok
 test/pcg_spell_lines_test.dart	own		no java original	ours		ok
+test/pcgen_root_test.dart	own		no java original	ours		ok
 test/per_character_dataset_test.dart	own		no java original	ours		ok
 test/persistence/ability_category_keys_test.dart	own		no java original	ours		ok
 test/persistence/ability_line_category_test.dart	own		no java original	ours		ok
@@ -1973,6 +1977,7 @@ test/stat_table_model_test.dart	own		override: the port's own test (FP-92)	ours	
 test/stat_totals_test.dart	own		no java original	ours		ok
 test/summary_switch_character_test.dart	own		no java original	ours		ok
 test/support/data_root.dart	own		no java original	ours		ok
+test/support/git_clone.dart	own		no java original	ours		ok
 test/support/ui_literal_scanner.dart	own		no java original	ours		ok
 test/token_it/editcontext/ability_integration_test.dart	ported	plugin.lsttokens.editcontext.AbilityIntegrationTest	translation line			ok
 test/token_it/editcontext/add_integration_test.dart	ported	plugin.lsttokens.editcontext.AddIntegrationTest	translation line			ok

@@ -26,6 +26,8 @@ import 'package:flutter_pcgen/src/gui2/ui_text.dart';
 import 'package:flutter_pcgen/src/version.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'support/git_clone.dart';
+
 String read(String f) => File(f).readAsStringSync();
 
 String? first(String pattern, String file) => RegExp(pattern, multiLine: true).firstMatch(read(file))?.group(1);
@@ -114,10 +116,13 @@ void main() {
   });
 
   test('no build or platform file still says flutter_pcgen, flutterPcgen or com.example', () {
+    final noGit = noGitClone; // FP-225: a zip download has no tracked files
+    if (noGit != null) return markTestSkipped(noGit);
     expect(oldNameHits('.'), isEmpty);
   });
 
   test('R3: only tracked files count; a gitignored generated file with the old name does not', () {
+    if (!gitInstalled) return markTestSkipped(noGitInstalled); // FP-225
     final repo = Directory.systemTemp.createTempSync('fp207_git_');
     addTearDown(() => repo.deleteSync(recursive: true));
     void git(List<String> a) {

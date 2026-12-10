@@ -8,7 +8,9 @@
 // --pcgen adds the content net: a file whose bytes are any PCGen file at the
 // pin (assets/data_packs/packs.json) or one of the port's own data files is
 // flagged, whatever its name and folder (the app's own OGL copy aside).
-// Exit 0 when clean; 1 with the offending paths listed.
+// Exit 0 when clean; 1 with the offending paths listed; 2 when the content
+// net cannot be built (--pcgen in a zip download of the port, or a --pcgen
+// folder that is not a git checkout of PCGen).
 
 import 'dart:convert';
 import 'dart:io';
@@ -34,7 +36,13 @@ Future<void> main(List<String> args) async {
   final bad = pcgenDataIn(paths, bundled: bundled).toSet();
   if (pcgen != null) {
     final pin = (jsonDecode(File('assets/data_packs/packs.json').readAsStringSync()) as Map<String, Object?>)['pin']! as String;
-    final blobs = pcgenBlobs(pcgen, pin, Directory.current.path);
+    final Set<String> blobs;
+    try {
+      blobs = pcgenBlobs(pcgen, pin, Directory.current.path);
+    } on ContentNetError catch (e) {
+      stderr.writeln('content net: $e');
+      exit(2);
+    }
     final content = pcgenContentIn(readBuild(rest.single), blobs, oglBlob: pinOglBlob(pcgen, pin));
     stdout.writeln('content net: ${blobs.length} PCGen files at ${pin.substring(0, 10)}; ${content.length} copies found');
     bad.addAll(content);

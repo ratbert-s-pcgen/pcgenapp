@@ -122,8 +122,10 @@ $env:JAVA_TOOL_OPTIONS = '-Duser.home=<your-test-home>'
 flutter test
 ```
 
-The last line reads like `+1600 ~300: All tests passed!`: the first number is tests passed,
-the second is tests skipped. The skipped ones are the slow comparison tests (see below). A
+The last line reads like `+2650 ~75: All tests passed!`: the first number is tests passed,
+the second is tests skipped. Without `PCGEN_ROOT` the tests that need PCGen's data skip as
+well as the slow comparison tests (see below); with it, about 40 skip. In a zip download
+(no `.git`), the few checks that read git skip too. A
 change must leave the whole suite passing, and it adds tests that fail when the change is
 undone (see [CONTRIBUTING-PCGenApp.md](../../CONTRIBUTING-PCGenApp.md), "Tests that bite").
 
@@ -157,17 +159,22 @@ Report the two counts (warnings, infos) for base and head.
 
 ## The tool-file trap
 
-The Flutter tool rewrites some tracked files by itself when it builds or gets packages:
+The Flutter tool writes some tracked files by itself when it builds or gets packages
+(`flutter pub get`):
 
 - `analysis_options.yaml`
 - `windows/flutter/generated_plugin_registrant.cc`, `generated_plugin_registrant.h`,
   `generated_plugins.cmake` (and the same three under `linux/flutter`)
+- `macos/Flutter/GeneratedPluginRegistrant.swift`
 
-After a build, `git status` can show these as changed although you did not touch them.
-**Do not commit them** unless your ticket is about them. Before you commit, put them back:
+The repository keeps them as the tool writes them (`analysis_options.yaml` with the tool's
+excludes; the other seven with LF line endings, set in `.gitattributes`), so in a fresh
+clone `git status` stays clean after `flutter pub get`. If it shows them as changed anyway
+(a clone made before that, or a newer Flutter), **do not commit them** unless your ticket is
+about them. Put them back:
 
 ```
-git checkout -- analysis_options.yaml windows/flutter linux/flutter
+git checkout -- analysis_options.yaml windows/flutter linux/flutter macos/Flutter
 git status
 ```
 
